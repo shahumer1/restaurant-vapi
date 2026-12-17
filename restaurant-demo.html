@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Restaurant Voice Demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f1f4f2;color:#172b24;font:16px system-ui,sans-serif;padding:24px}main{width:min(100%,460px);background:#fff;border:1px solid #dce6df;border-radius:20px;padding:32px;box-shadow:0 12px 36px #19362712}small{color:#47745f;font-weight:650;letter-spacing:.08em}h1{font-size:30px;line-height:1.12;margin:12px 0}p{color:#53655c;line-height:1.5}label{display:block;font-weight:600;font-size:14px;margin-top:20px}input{width:100%;font:inherit;padding:12px;margin-top:7px;border:1px solid #b8c9bf;border-radius:9px;background:#fff}button{width:100%;font:inherit;font-weight:650;border:0;border-radius:10px;padding:13px;margin-top:20px;cursor:pointer;background:#16634a;color:#fff}button:disabled{opacity:.6;cursor:default}#end{background:#9e3535;margin-top:10px}#status{font-size:14px;min-height:42px;margin-bottom:0;overflow-wrap:anywhere}.note{font-size:12px} [hidden]{display:none!important}
+</style></head><body><main><small>LIVE VOICE EXPERIENCE</small><h1>Meet your AI receptionist.</h1><p>Personalize a voice demo for your restaurant in seconds.</p>
+<form id="demo"><label for="assistant">AI assistant name</label><input id="assistant" name="assistant_name" list="names" placeholder="Choose or type a name" required maxlength="80" autocomplete="off"><datalist id="names"><option value="Olivia"><option value="Emma"><option value="Sophia"><option value="Alex"><option value="James"><option value="Noah"></datalist>
+<label for="restaurant">Restaurant name</label><input id="restaurant" name="restaurant_name" placeholder="The Maple Bistro" required maxlength="120">
+<label for="location">Location</label><input id="location" name="location" placeholder="Toronto, Ontario, Canada" required maxlength="120">
+<button id="start" type="submit" disabled>Start live demo</button><button type="button" id="end" hidden>End call</button></form><p id="status" role="status" aria-live="polite">Loading voice service…</p><p class="note">Demo only. Microphone access required. Use fictional customer details during calls; no real orders or bookings are made.</p></main>
+<script type="module">
+// Replace these two values before testing. Never insert a private key.
+const PUBLIC_KEY = "YOUR_VAPI_PUBLIC_KEY";
+const WEBHOOK_URL = "YOUR_N8N_PRODUCTION_WEBHOOK_URL";
+const ASSISTANT_ID = "d9f90e38-da7f-4b31-b6d2-46dc745aa1c2";
+const form = document.getElementById('demo');
+const start = document.getElementById('start');
+const end = document.getElementById('end');
+const status = document.getElementById('status');
+function setStatus(message){ status.textContent = message; }
+function reset(message){ start.disabled=false; end.hidden=true; setStatus(message); }
+async function init(){
+  if(PUBLIC_KEY.startsWith('YOUR_') || WEBHOOK_URL.startsWith('YOUR_')) {setStatus('Setup required: edit the public key and webhook URL in this HTML file.');return;}
+  const {default: Vapi} = await import('https://esm.sh/@vapi-ai/web');
+  const vapi = new Vapi(PUBLIC_KEY);
+  let busy = false;
+  vapi.on('call-start',()=>{end.hidden=false;setStatus('Call connected. You can speak now.');});
+  vapi.on('call-end',()=>{busy=false;reset('Call ended. Start another demo whenever you like.');});
+  vapi.on('error',e=>{console.error(e);busy=false;reset('Voice error. Check microphone access, Vapi key, credits and dashboard logs.');});
+  end.addEventListener('click',()=>{vapi.stop();});
+  form.addEventListener('submit',async e=>{
+    e.preventDefault(); if(busy)return;
+    const fields = new URLSearchParams();
+    for(const [k,v] of new FormData(form))fields.set(k,String(v).trim());
+    if([...fields.values()].some(v=>!v)){setStatus('Please complete all three fields.');return;}
+    busy=true; start.disabled=true;setStatus('Personalizing your assistant…');
+    try {
+      const response = await fetch(WEBHOOK_URL,{method:'POST',body:fields});
+      if(!response.ok)throw new Error('Webhook HTTP '+response.status);
+      const config=await response.json();
+      const values=config.assistantOverrides?.variableValues;
+      if(config.assistantId!==ASSISTANT_ID || !values || [...fields.entries()].some(([k,v])=>values[k]!==v)) throw new Error('Unexpected webhook response');
+      setStatus('Connecting voice call. Allow microphone access if asked.');
+      await vapi.start(config.assistantId,config.assistantOverrides);
+    } catch(e){console.error(e);busy=false;reset('Unable to start. '+(e.message||'Check webhook and voice configuration.'));}
+  });
+  start.disabled=false;setStatus('Ready to start.');
+}
+init().catch(e=>{console.error(e);setStatus('Could not load voice SDK. Check your connection and configuration.');});
+</script></body></html>
