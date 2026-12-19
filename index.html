@@ -1,49 +1,164 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Restaurant Voice Demo</title>
-<style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f1f4f2;color:#172b24;font:16px system-ui,sans-serif;padding:24px}main{width:min(100%,460px);background:#fff;border:1px solid #dce6df;border-radius:20px;padding:32px;box-shadow:0 12px 36px #19362712}small{color:#47745f;font-weight:650;letter-spacing:.08em}h1{font-size:30px;line-height:1.12;margin:12px 0}p{color:#53655c;line-height:1.5}label{display:block;font-weight:600;font-size:14px;margin-top:20px}input{width:100%;font:inherit;padding:12px;margin-top:7px;border:1px solid #b8c9bf;border-radius:9px;background:#fff}button{width:100%;font:inherit;font-weight:650;border:0;border-radius:10px;padding:13px;margin-top:20px;cursor:pointer;background:#16634a;color:#fff}button:disabled{opacity:.6;cursor:default}#end{background:#9e3535;margin-top:10px}#status{font-size:14px;min-height:42px;margin-bottom:0;overflow-wrap:anywhere}.note{font-size:12px} [hidden]{display:none!important}
-</style></head><body><main><small>LIVE VOICE EXPERIENCE</small><h1>Meet your AI receptionist.</h1><p>Personalize a voice demo for your restaurant in seconds.</p>
-<form id="demo"><label for="assistant">AI assistant name</label><input id="assistant" name="assistant_name" list="names" placeholder="Choose or type a name" required maxlength="80" autocomplete="off"><datalist id="names"><option value="Olivia"><option value="Emma"><option value="Sophia"><option value="Alex"><option value="James"><option value="Noah"></datalist>
-<label for="restaurant">Restaurant name</label><input id="restaurant" name="restaurant_name" placeholder="The Maple Bistro" required maxlength="120">
-<label for="location">Location</label><input id="location" name="location" placeholder="Toronto, Ontario, Canada" required maxlength="120">
-<button id="start" type="submit" disabled>Start live demo</button><button type="button" id="end" hidden>End call</button></form><p id="status" role="status" aria-live="polite">Loading voice service…</p><p class="note">Demo only. Microphone access required. Use fictional customer details during calls; no real orders or bookings are made.</p></main>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Restaurant Voice | Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><b>Restaurant Voice</b><a href="stock.html" target="_blank" rel="noopener">Live stock ↗</a></header>
+  <small>CANADA / VOICE DEMO</small>
+  <h1>Meet your AI receptionist.</h1>
+  <p>Personalize your call, then try ordering from the menu.</p>
+  <div class="grid">
+    <form id="demo">
+      <fieldset id="fields">
+        <label>AI assistant name
+          <input name="assistant_name" list="names" placeholder="Choose or type a name" maxlength="60" required>
+        </label>
+        <datalist id="names">
+          <option value="Olivia"><option value="Emma"><option value="Alex"><option value="James">
+        </datalist>
+        <label>Restaurant name
+          <input name="restaurant_name" placeholder="Maple Bistro" maxlength="100" required>
+        </label>
+        <label>Location
+          <input name="location" placeholder="Toronto, Ontario" maxlength="100" required>
+        </label>
+        <button>Start live demo</button>
+      </fieldset>
+      <button type="button" id="end" hidden>End call</button>
+      <p>Use fictional details. Test payments only.</p>
+    </form>
+    <section>
+      <small>CALL STATUS</small>
+      <h2 id="status" role="status">Not connected</h2>
+      <pre id="log">Allow microphone access when prompted.</pre>
+      <button id="copy">Copy report</button>
+      <button id="reset" hidden>Reset connection</button>
+    </section>
+  </div>
+</main>
 <script type="module">
-// Replace these two values before testing. Never insert a private key.
-const PUBLIC_KEY = "d7b74836-93e5-4d10-a2c1-032224b08010";
-const WEBHOOK_URL = "https://restbot.app.n8n.cloud/webhook/restaurant-demo";
-const ASSISTANT_ID = "d9f90e38-da7f-4b31-b6d2-46dc745aa1c2";
-const form = document.getElementById('demo');
-const start = document.getElementById('start');
-const end = document.getElementById('end');
-const status = document.getElementById('status');
-function setStatus(message){ status.textContent = message; }
-function reset(message){ start.disabled=false; end.hidden=true; setStatus(message); }
-async function init(){
-  if(PUBLIC_KEY.startsWith('YOUR_') || WEBHOOK_URL.startsWith('YOUR_')) {setStatus('Setup required: edit the public key and webhook URL in this HTML file.');return;}
-  const {default: Vapi} = await import('https://esm.sh/@vapi-ai/web');
-  const vapi = new Vapi(PUBLIC_KEY);
-  let busy = false;
-  vapi.on('call-start',()=>{end.hidden=false;setStatus('Call connected. You can speak now.');});
-  vapi.on('call-end',()=>{busy=false;reset('Call ended. Start another demo whenever you like.');});
-  vapi.on('error',e=>{console.error(e);busy=false;reset('Voice error. Check microphone access, Vapi key, credits and dashboard logs.');});
-  end.addEventListener('click',()=>{vapi.stop();});
-  form.addEventListener('submit',async e=>{
-    e.preventDefault(); if(busy)return;
-    const fields = new URLSearchParams();
-    for(const [k,v] of new FormData(form))fields.set(k,String(v).trim());
-    if([...fields.values()].some(v=>!v)){setStatus('Please complete all three fields.');return;}
-    busy=true; start.disabled=true;setStatus('Personalizing your assistant…');
-    try {
-      const response = await fetch(WEBHOOK_URL,{method:'POST',body:fields});
-      if(!response.ok)throw new Error('Webhook HTTP '+response.status);
-      const config=await response.json();
-      const values=config.assistantOverrides?.variableValues;
-      if(config.assistantId!==ASSISTANT_ID || !values || [...fields.entries()].some(([k,v])=>values[k]!==v)) throw new Error('Unexpected webhook response');
-      setStatus('Connecting voice call. Allow microphone access if asked.');
-      await vapi.start(config.assistantId,config.assistantOverrides);
-    } catch(e){console.error(e);busy=false;reset('Unable to start. '+(e.message||'Check webhook and voice configuration.'));}
-  });
-  start.disabled=false;setStatus('Ready to start.');
+const KEY = "d7b74836-93e5-4d10-a2c1-032224b08010"
+
+const ID = "d9f90e38-da7f-4b31-b6d2-46dc745aa1c2"
+
+const URL = "https://restbot.app.n8n.cloud/webhook/restaurant-demo"
+const $ = id => document.getElementById(id)
+let session
+
+function show(text, color = "") {
+  $("status").textContent = text
+  $("status").className = color
+  $("log").textContent += new Date().toLocaleTimeString() + "  " + text + "\n"
 }
-init().catch(e=>{console.error(e);setStatus('Could not load voice SDK. Check your connection and configuration.');});
-</script></body></html>
+
+$("reset").onclick = () => location.reload()
+$("copy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($("log").textContent)
+    $("copy").textContent = "Copied"
+  } catch { $("copy").textContent = "Select the report to copy" }
+}
+
+$("demo").onsubmit = async event => {
+  event.preventDefault()
+  if (session) return
+  const data = new URLSearchParams(new FormData(event.target))
+  for (const [k,v] of data) data.set(k, v.trim())
+  const s = session = {}
+  $("fields").disabled = true
+  $("log").textContent = ""
+  $("copy").textContent = "Copy report"
+  let stage = "Browser"
+
+  function finish() {
+    clearTimeout(s.timer)
+    $("end").hidden = true
+    $("reset").hidden = true
+    $("fields").disabled = false
+    session = null
+  }
+
+  function stop() {
+    clearTimeout(s.timer)
+    $("end").hidden = true
+    s.timer = setTimeout(() => { $("reset").hidden = false }, 5000)
+    Promise.resolve().then(() => s.bot.stop()).catch(() => { $("reset").hidden = false })
+  }
+
+  function fail(e) {
+    if (session !== s || s.failed || s.ending) return
+    s.failed = true
+    const reason = e?.error?.errorMsg || e?.error?.message || e?.message || e?.type || "Check Vapi call logs"
+    show(stage + " failed", "bad")
+    $("log").textContent += String(reason).replaceAll(KEY,"[hidden]").replace(/https?:\/\/\S+/g,"[URL]") + "\n"
+    if (s.started) stop()
+    else finish()
+  }
+
+  try {
+    if (KEY.startsWith("YOUR_")) throw Error("Add the public key in index.html")
+    if ([...data.values()].includes("")) throw Error("Fill in all three fields")
+    if (!isSecureContext || !navigator.mediaDevices) throw Error("Open via HTTPS or localhost")
+    stage = "Microphone"
+    show("Checking microphone…")
+    s.timer = setTimeout(() => fail(Error("Allow microphone access and retry")), 30000)
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true})
+    stream.getTracks().forEach(track => track.stop())
+    clearTimeout(s.timer)
+    if (session !== s) return
+
+    stage = "n8n"
+    show("Microphone ready · Checking n8n…")
+    const r = await fetch(URL, {method:"POST", body:data, signal:AbortSignal.timeout(12000)})
+    if (!r.ok) throw Error("HTTP " + r.status + " · Check restaurant-demo")
+    const config = await r.json()
+    const values = config.assistantOverrides?.variableValues
+    if (config.assistantId !== ID || [...data].some(([k,v]) => values?.[k] !== v))
+      throw Error("Check assistant ID and form variables in n8n")
+
+    stage = "Vapi SDK"
+    show("n8n ready · Loading Vapi…")
+    s.timer = setTimeout(() => fail(Error("SDK load timeout")), 15000)
+    const {default:Vapi} = await import("https://esm.sh/@vapi-ai/web")
+    clearTimeout(s.timer)
+    if (session !== s) return
+    const bot = s.bot = new Vapi(KEY)
+    stage = "Voice"
+    show("Connecting to bot…")
+    bot.on("error", fail)
+    bot.on("message", m => {
+      if (session === s && m?.endedReason) $("log").textContent += "Ended · " + m.endedReason + "\n"
+    })
+    bot.on("call-start", () => {
+      if (session !== s || s.failed || s.ending) return
+      clearTimeout(s.timer)
+      s.live = true
+      show("● Bot connected", "ok")
+      $("end").hidden = false
+    })
+    bot.on("call-end", () => {
+      if (session !== s) return
+      if (!s.failed) {
+        if (s.live) show(s.ending ? "Call ended" : "Call ended · See Vapi logs for reason")
+        else show("Disconnected before start · Check Vapi logs", "bad")
+      }
+      finish()
+    })
+    $("end").onclick = () => {
+      s.ending = true
+      show("Ending call…")
+      stop()
+    }
+    s.started = true
+    s.timer = setTimeout(() => fail(Error("35s timeout · Check Vapi logs and Daily WebSocket connection")), 35000)
+    await bot.start(ID, {variableValues:Object.fromEntries(data)})
+  } catch (e) { fail(e) }
+}
+</script>
+</body>
+</html>
