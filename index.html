@@ -6,390 +6,1762 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <title>Restaurant Voice | Demo links</title>
+
 <style>
 *{box-sizing:border-box}
+
 [hidden]{display:none!important}
-:root{--ink:#103c32;--green:#08644c;--dim:#526b62;--line:#d8e2da;--muted:#eff5ef}
-body{margin:0;background:#f5f6f0;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
-main{width:min(1020px,92%);margin:auto;padding:26px 0 42px}
-header,.row,.brand,button,.btn{display:flex;align-items:center;gap:10px}
-header,.spread{justify-content:space-between}
-header{border-bottom:1px solid #d4dfd6;padding:0 0 20px;margin-bottom:clamp(26px,7vh,68px)}
-.brand{font-weight:730;letter-spacing:-.55px;font-size:19px}
-.brand svg{width:39px;height:39px;padding:7px;background:var(--green);border-radius:12px;color:white}
-svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
-small,.kicker{font-size:11px;font-weight:720;letter-spacing:1.65px;text-transform:uppercase}
-header small{color:var(--dim)}
-h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
-h1,h2{font:normal clamp(36px,4vw,48px)/1.06 Georgia,serif;letter-spacing:-.045em;text-wrap:balance}
-h2{font-size:34px}
-p{color:var(--dim);line-height:1.56}
-.panel{border:1px solid var(--line);border-radius:25px;background:white;box-shadow:0 12px 45px #23463208;min-width:0}
-.layout{display:grid;grid-template-columns:1.16fr 1fr}
-.box{min-width:0;padding:clamp(24px,4vw,46px)}
-.intro{font-size:15px;margin:12px 0 26px}
-label{display:block;font-size:14px;font-weight:660;margin:17px 0 7px}
-input,select,button,.btn{font:inherit;border:1px solid #c6d3cb;border-radius:11px;color:inherit;background:white;padding:13px 14px;min-width:0;max-width:100%;width:100%}
-input::placeholder{color:#70847d}
-:focus-visible{outline:3px solid #49a98878;outline-offset:2px}
-button,.btn{background:var(--green);color:white;border-color:transparent;font-weight:690;cursor:pointer;text-decoration:none;justify-content:center}
-button:hover:not(:disabled),.btn:hover{filter:brightness(.93)}
-button:disabled{opacity:.48;cursor:default}
-.light{background:#ebf3ed;color:#115841}
-#go{margin-top:24px}
-.field{position:relative}
-.field>svg{position:absolute;left:14px;top:17px;color:#537567;pointer-events:none}
-#find{padding-left:42px;padding-right:40px;text-overflow:ellipsis}
-#clear{background:none;color:var(--green);position:absolute;right:3px;top:5px;width:40px;height:42px;padding:0}
-#options{position:absolute;z-index:5;top:calc(100% + 5px);width:100%;max-height:min(272px,40vh);overflow:auto;background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 15px 30px #11291b20}
-.choice{cursor:pointer;padding:11px 14px;line-height:1.35;border-bottom:1px solid #e6ece6;overflow-wrap:anywhere;font-size:14px}
-.choice:last-child{border:0}.choice:hover,.choice[aria-selected=true]{background:#e7f3ea}
-.choice span{display:block;color:var(--dim);font-size:13px;margin-top:4px}
-#hint,.fine{font-size:13px;color:var(--dim);margin-top:7px}
-aside{background:radial-gradient(ellipse at 80% 0%,#215c4e,#103e34 68%);color:#fff9e9;display:flex;flex-direction:column;justify-content:space-between;gap:22px;border-radius:21px;margin:7px}
-aside svg{width:100%;height:auto;stroke-width:1.6}
-aside .kicker{color:#ccdfb4;margin-bottom:14px}
-aside h2{font-size:clamp(28px,3.2vw,39px)}
-.namebox{display:flex;align-items:stretch}.namebox input{border-radius:11px 0 0 11px}.pick{position:relative;display:grid;place-items:center;border:1px solid #c6d3cb;border-left:0;border-radius:0 11px 11px 0;background:#eef5ee;flex:none;width:47px}.pick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.pick:focus-within{outline:2px solid var(--green)}#greeting{margin-top:28px;color:#e2f0d7;font:italic 21px/1.35 Georgia,serif;border-left:2px solid #8dad8e;padding-left:16px}aside p{color:#d4e4d8;font-size:15px;margin-top:12px}
-#share{margin-top:22px;border-top:1px solid var(--line);padding-top:1px}
-#link{background:#f5f8f5;font-size:14px;white-space:nowrap;text-overflow:ellipsis}
-#share .row{margin-top:10px;font-size:14px}
-#notice,#state{font-size:14px;overflow-wrap:anywhere}
-#notice{margin-top:15px}
-#retry{margin-top:10px}
-.bad{color:#a0392b}
-#loading{padding:4em 0;text-align:center}
-#voice .kicker{color:var(--green);margin-bottom:14px}
-#hello{font-size:21px;letter-spacing:-.55px}
-#state{margin:16px 0}
-#state.live{color:var(--green);font-weight:700}
-#stop{background:#a23b2a}
-#voice .fine{margin-top:14px}
-#bar{margin-top:22px;padding:0;display:grid;place-items:center}
-#bar svg{width:66px;height:66px;stroke-width:1.6;color:var(--green);background:#e4f2e7;border-radius:50%;padding:14px}
-#bar.active svg{background:#dcf5b9;animation:pulse 1.5s alternate infinite}
-@keyframes pulse{to{box-shadow:0 0 0 9px #e9f8da}}
-@media(prefers-reduced-motion:reduce){#bar.active svg{animation:none}}
-#menu{margin-top:22px}
-#menu .row{flex-wrap:wrap}#menu a{color:#0e644c;font-size:14px}
-#kind,#search{flex:1 1 235px}
-.filters{margin:22px 0 13px}
-#total{margin-bottom:10px;font-size:14px}
-#rows{max-height:510px;overflow:auto;padding-right:7px}
-.dish{border-top:1px solid #e6ebe5;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:12px;padding:13px 0}
-.dish span{overflow-wrap:anywhere}.dish em{font-style:normal;color:#61746b;font-size:13px;display:block}.dish b{font-variant-numeric:tabular-nums}
-footer{font-size:13px;text-align:center;margin:24px 0;color:var(--dim)}
+
+:root{
+  --ink:#103c32;
+  --green:#08644c;
+  --dim:#526b62;
+  --line:#d8e2da;
+  --muted:#eff5ef
+}
+
+body{
+  margin:0;
+  background:#f5f6f0;
+  color:var(--ink);
+  font:16px/1.5 "Segoe UI",system-ui,sans-serif
+}
+
+main{
+  width:min(1020px,92%);
+  margin:auto;
+  padding:26px 0 42px
+}
+
+header,.row,.brand,button,.btn{
+  display:flex;
+  align-items:center;
+  gap:10px
+}
+
+header{
+  justify-content:space-between;
+  border-bottom:1px solid #d4dfd6;
+  padding:0 0 20px;
+  margin-bottom:clamp(26px,7vh,68px)
+}
+
+.brand{
+  font-weight:730;
+  letter-spacing:-.55px;
+  font-size:19px
+}
+
+.brand svg{
+  width:39px;
+  height:39px;
+  padding:7px;
+  background:var(--green);
+  border-radius:12px;
+  color:white
+}
+
+svg{
+  width:19px;
+  height:19px;
+  stroke:currentColor;
+  stroke-width:1.8;
+  fill:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  flex:none
+}
+
+small,.kicker{
+  font-size:11px;
+  font-weight:720;
+  letter-spacing:1.65px;
+  text-transform:uppercase
+}
+
+header small{
+  color:var(--dim)
+}
+
+h1,h2,h3,p{
+  margin:0;
+  overflow-wrap:anywhere
+}
+
+h1,h2{
+  font:normal clamp(36px,4vw,48px)/1.06 Georgia,serif;
+  letter-spacing:-.045em;
+  text-wrap:balance
+}
+
+h2{
+  font-size:34px
+}
+
+p{
+  color:var(--dim);
+  line-height:1.56
+}
+
+.panel{
+  border:1px solid var(--line);
+  border-radius:25px;
+  background:white;
+  box-shadow:0 12px 45px #23463208;
+  min-width:0
+}
+
+.layout{
+  display:grid;
+  grid-template-columns:1.16fr 1fr
+}
+
+.box{
+  min-width:0;
+  padding:clamp(24px,4vw,46px)
+}
+
+.intro{
+  font-size:15px;
+  margin:12px 0 26px
+}
+
+label{
+  display:block;
+  font-size:14px;
+  font-weight:660;
+  margin:17px 0 7px
+}
+
+input,select,button,.btn{
+  font:inherit;
+  border:1px solid #c6d3cb;
+  border-radius:11px;
+  color:inherit;
+  background:white;
+  padding:13px 14px;
+  min-width:0;
+  max-width:100%;
+  width:100%
+}
+
+input::placeholder{
+  color:#70847d
+}
+
+:focus-visible{
+  outline:3px solid #49a98878;
+  outline-offset:2px
+}
+
+button,.btn{
+  background:var(--green);
+  color:white;
+  border-color:transparent;
+  font-weight:690;
+  cursor:pointer;
+  text-decoration:none;
+  justify-content:center
+}
+
+button:hover:not(:disabled),.btn:hover{
+  filter:brightness(.93)
+}
+
+button:disabled{
+  opacity:.48;
+  cursor:default
+}
+
+.light{
+  background:#ebf3ed;
+  color:#115841
+}
+
+#go{
+  margin-top:24px
+}
+
+.field{
+  position:relative
+}
+
+.field>svg{
+  position:absolute;
+  left:14px;
+  top:17px;
+  color:#537567;
+  pointer-events:none
+}
+
+#find{
+  padding-left:42px;
+  padding-right:40px;
+  text-overflow:ellipsis
+}
+
+#clear{
+  background:none;
+  color:var(--green);
+  position:absolute;
+  right:3px;
+  top:5px;
+  width:40px;
+  height:42px;
+  padding:0
+}
+
+#options{
+  position:absolute;
+  z-index:5;
+  top:calc(100% + 5px);
+  width:100%;
+  max-height:min(272px,40vh);
+  overflow:auto;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  box-shadow:0 15px 30px #11291b20
+}
+
+.choice{
+  cursor:pointer;
+  padding:11px 14px;
+  line-height:1.35;
+  border-bottom:1px solid #e6ece6;
+  overflow-wrap:anywhere;
+  font-size:14px
+}
+
+.choice:last-child{
+  border:0
+}
+
+.choice:hover,.choice[aria-selected=true]{
+  background:#e7f3ea
+}
+
+.choice span{
+  display:block;
+  color:var(--dim);
+  font-size:13px;
+  margin-top:4px
+}
+
+#hint,.fine{
+  font-size:13px;
+  color:var(--dim);
+  margin-top:7px
+}
+
+aside{
+  background:radial-gradient(
+    ellipse at 80% 0%,
+    #215c4e,
+    #103e34 68%
+  );
+  color:#fff9e9;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:22px;
+  border-radius:21px;
+  margin:7px
+}
+
+aside svg{
+  width:100%;
+  height:auto;
+  stroke-width:1.6
+}
+
+aside .kicker{
+  color:#ccdfb4;
+  margin-bottom:14px
+}
+
+aside h2{
+  font-size:clamp(28px,3.2vw,39px)
+}
+
+.namebox{
+  display:flex;
+  align-items:stretch
+}
+
+.namebox input{
+  border-radius:11px 0 0 11px
+}
+
+.pick{
+  position:relative;
+  display:grid;
+  place-items:center;
+  border:1px solid #c6d3cb;
+  border-left:0;
+  border-radius:0 11px 11px 0;
+  background:#eef5ee;
+  flex:none;
+  width:47px
+}
+
+.pick select{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  opacity:0;
+  cursor:pointer
+}
+
+.pick:focus-within{
+  outline:2px solid var(--green)
+}
+
+#greeting{
+  margin-top:28px;
+  color:#e2f0d7;
+  font:italic 21px/1.35 Georgia,serif;
+  border-left:2px solid #8dad8e;
+  padding-left:16px
+}
+
+aside p{
+  color:#d4e4d8;
+  font-size:15px;
+  margin-top:12px
+}
+
+#share{
+  margin-top:22px;
+  border-top:1px solid var(--line);
+  padding-top:1px
+}
+
+#link{
+  background:#f5f8f5;
+  font-size:14px;
+  white-space:nowrap;
+  text-overflow:ellipsis
+}
+
+#share .row{
+  margin-top:10px;
+  font-size:14px
+}
+
+#notice,#state{
+  font-size:14px;
+  overflow-wrap:anywhere
+}
+
+#notice{
+  margin-top:15px
+}
+
+#retry{
+  margin-top:10px
+}
+
+.bad{
+  color:#a0392b
+}
+
+#loading{
+  padding:4em 0;
+  text-align:center
+}
+
+#hello{
+  font-size:21px;
+  letter-spacing:-.55px
+}
+
+#state{
+  margin:16px 0
+}
+
+#state.live{
+  color:var(--green);
+  font-weight:700
+}
+
+#stop{
+  background:#a23b2a
+}
+
+#voice .fine{
+  margin-top:14px
+}
+
+#bar{
+  margin-top:22px;
+  padding:0;
+  display:grid;
+  place-items:center
+}
+
+#bar svg{
+  width:66px;
+  height:66px;
+  stroke-width:1.6;
+  color:var(--green);
+  background:#e4f2e7;
+  border-radius:50%;
+  padding:14px
+}
+
+#bar.active svg{
+  background:#dcf5b9;
+  animation:pulse 1.5s alternate infinite
+}
+
+@keyframes pulse{
+  to{
+    box-shadow:0 0 0 9px #e9f8da
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  #bar.active svg{
+    animation:none
+  }
+}
+
+footer{
+  font-size:13px;
+  text-align:center;
+  margin:24px 0;
+  color:var(--dim)
+}
+
 @media(max-width:720px){
-main{padding-top:16px}header{margin-bottom:22px;padding-bottom:15px}.brand{font-size:16px}header small{font-size:10px;letter-spacing:1px}
-.layout{grid-template-columns:1fr}.box{padding:23px}aside{gap:10px}aside svg{max-height:124px}
-#voice{grid-row:2}body.client aside{grid-row:1}body.client aside svg{display:none}
-#bar{margin-top:0;margin-bottom:12px}#rows{max-height:none}h1{font-size:35px}#share .row{flex-wrap:wrap}
+
+  main{
+    padding-top:16px
+  }
+
+  header{
+    margin-bottom:22px;
+    padding-bottom:15px
+  }
+
+  .brand{
+    font-size:16px
+  }
+
+  header small{
+    font-size:10px;
+    letter-spacing:1px
+  }
+
+  .layout{
+    grid-template-columns:1fr
+  }
+
+  .box{
+    padding:23px
+  }
+
+  aside{
+    gap:10px
+  }
+
+  aside svg{
+    max-height:124px
+  }
+
+  #voice{
+    grid-row:2
+  }
+
+  body.client aside{
+    grid-row:1
+  }
+
+  body.client aside svg{
+    display:none
+  }
+
+  #bar{
+    margin-top:0;
+    margin-bottom:12px
+  }
+
+  h1{
+    font-size:35px
+  }
+
+  #share .row{
+    flex-wrap:wrap
+  }
 }
 </style>
 </head>
+
 <body>
+
 <main>
+
 <header>
-<div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10v4M7.5 6v12M12 2v20M16.5 6v12M21 10v4"/></svg>Restaurant Voice</div>
-<small id="mode">Demo studio</small>
+  <div class="brand">
+    <svg aria-hidden="true" viewBox="0 0 24 24">
+      <path d="M3 10v4M7.5 6v12M12 2v20M16.5 6v12M21 10v4"/>
+    </svg>
+    Restaurant Voice
+  </div>
+
+  <small id="mode">Demo studio</small>
 </header>
-<p id="loading" role="status">Loading restaurants…</p>
+
+<p id="loading" role="status">
+  Loading restaurants…
+</p>
+
 <div id="layout" class="panel layout" hidden>
-<form class="box" id="form" hidden autocomplete="off">
-<h1>Create a demo link</h1>
-<p class="intro">Choose a restaurant and name its AI host. Your client can try the menu by voice.</p>
-<label for="find">Restaurant branch</label>
-<div class="field">
-<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
-<input id="find" role="combobox" aria-autocomplete="list" aria-controls="options" aria-expanded="false" placeholder="Search name, city or address" required>
-<button id="clear" type="button" aria-label="Clear branch selection" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
-<div id="options" role="listbox" aria-label="Matching branches" hidden></div>
+
+  <!-- LINK GENERATOR -->
+
+  <form class="box" id="form" hidden autocomplete="off">
+
+    <h1>Create a demo link</h1>
+
+    <p class="intro">
+      Choose a restaurant and name its AI host.
+      Your client can try the menu by voice.
+    </p>
+
+    <label for="find">Restaurant branch</label>
+
+    <div class="field">
+
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="7"/>
+        <path d="m16 16 5 5"/>
+      </svg>
+
+      <input
+        id="find"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-controls="options"
+        aria-expanded="false"
+        placeholder="Search name, city or address"
+        required
+      >
+
+      <button
+        id="clear"
+        type="button"
+        aria-label="Clear branch selection"
+        hidden
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M6 6l12 12M6 18 18 6"/>
+        </svg>
+      </button>
+
+      <div
+        id="options"
+        role="listbox"
+        aria-label="Matching branches"
+        hidden
+      ></div>
+
+    </div>
+
+    <p id="hint"></p>
+
+    <label for="assistant">AI assistant name</label>
+
+    <div class="namebox">
+
+      <input
+        id="assistant"
+        value="Olivia"
+        placeholder="Select or type a name"
+        required
+        maxlength="32"
+      >
+
+      <div class="pick">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6 9 6 6 6-6"/>
+        </svg>
+
+        <select
+          id="names"
+          aria-label="Choose a suggested name"
+        >
+          <option value="">Choose a name</option>
+          <option>Olivia</option>
+          <option>Emma</option>
+          <option>Alex</option>
+          <option>James</option>
+          <option>Sophia</option>
+          <option>Noah</option>
+        </select>
+
+      </div>
+
+    </div>
+
+    <button id="go" disabled>
+
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path d="m9 15 6-6m-5 0 3-3a4.25 4.25 0 0 1 6 6l-3 3m-2 0-3 3a4.25 4.25 0 0 1-6-6l3-3"/>
+      </svg>
+
+      <span id="goText">Generate link</span>
+
+    </button>
+
+    <div hidden id="share">
+
+      <label for="link">Client link</label>
+
+      <input readonly id="link">
+
+      <div class="row">
+
+        <button type="button" id="copy">
+          Copy link
+        </button>
+
+        <a
+          id="open"
+          class="btn light"
+          target="_blank"
+          rel="noopener"
+        >
+          Preview
+        </a>
+
+      </div>
+
+      <p class="fine" id="count" role="status"></p>
+
+    </div>
+
+  </form>
+
+  <!-- CLIENT VOICE PAGE -->
+
+  <section id="voice" class="box" hidden>
+
+    <div id="bar">
+
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="9" y="2" width="6" height="13" rx="3"/>
+        <path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/>
+      </svg>
+
+    </div>
+
+    <h1 id="hello"></h1>
+
+    <p class="intro">
+      Ask about a dish, try placing an order
+      or request a table.
+    </p>
+
+    <button id="start">
+      Start voice demo
+    </button>
+
+    <button id="stop" hidden>
+      End call
+    </button>
+
+    <p id="state" role="status">
+      Microphone access required.
+    </p>
+
+    <details id="callRef" class="fine" hidden>
+      <summary>Call ID</summary>
+      <code
+        id="refValue"
+        style="overflow-wrap:anywhere;user-select:all"
+      ></code>
+    </details>
+
+    <p class="fine">
+      Up to 3 minutes. Use fictional details.
+      This demo runs on Vapi.
+      No orders, bookings or payments are processed.
+    </p>
+
+  </section>
+
+  <!-- RESTAURANT INFORMATION -->
+
+  <aside class="box">
+
+    <div>
+
+      <div class="kicker" id="stamp">
+        Client preview
+      </div>
+
+      <h2 id="title">Your restaurant</h2>
+
+      <p id="place">
+        Select a branch to see its name and location here.
+      </p>
+
+      <p id="greeting" hidden></p>
+
+    </div>
+
+    <svg
+      viewBox="0 0 360 180"
+      aria-hidden="true"
+      stroke="#b4d6be"
+    >
+
+      <defs>
+
+        <pattern
+          id="stripe"
+          width="32"
+          height="22"
+          patternUnits="userSpaceOnUse"
+          x="84"
+          y="53"
+        >
+          <path
+            fill="#b4d6be"
+            stroke="none"
+            d="M0 0h16v22H0z"
+          />
+        </pattern>
+
+        <g id="seat">
+          <path d="M0 0h36M18 0v25m-12 0h24M-8 1l3 12H7m-11 0-1 12m10-12 2 12M44 1l-3 12H29m11 0 1 12m-10-12-2 12"/>
+        </g>
+
+        <g id="tree">
+          <path d="M0 0v-74m0 41-12-15M0-20l13-14M0-55l10-12"/>
+          <path d="M0-16c-18 1-24-18-17-31-8-15 1-25 5-28-2-13 3-27 12-28s16 15 12 28c12 12 11 23 5 28 10 17-1 33-17 31M-10 0h20L7 15H-7Z"/>
+        </g>
+
+        <g id="pane">
+          <rect width="61" height="46"/>
+          <path d="M30 0v46M0 14h61m-45 8-8 8m12-6-9 9m41-9-8 8"/>
+        </g>
+
+      </defs>
+
+      <path
+        opacity=".45"
+        d="M8 122V73h36v11h27m223 0h21V61h36v68M15 82h10v9H15zM333 71h10v12h-10zM14 159h332M78 166h51m14 0h48m98 0h22M40 173h21m142 0h47"
+      />
+
+      <circle
+        cx="304"
+        cy="20"
+        r="16"
+        fill="#e9ce93"
+        stroke="none"
+      />
+
+      <path d="M66 157V47h228v110M59 40h242v8H59zM80 40V19h200v21M96 28h49m70 0h49M165 28v3m7-6v9m8-12v15m8-12v9m7-6v3M70 54h220l10 20H60Z"/>
+
+      <path
+        fill="url(#stripe)"
+        opacity=".9"
+        d="M70 54h220l10 20H60Z"
+      />
+
+      <path d="M60 74q8 14 16 0 8 14 16 0 8 14 16 0 8 14 16 0 8 14 16 0 8 14 16 0 8 14 16 0 8 14 16 0 8 14 16 0 8 14 16 0 8 14 16 0 8 14 16 0 8 14 16 0 8 14 16 0 8 14 16 0"/>
+
+      <use href="#pane" x="80" y="87"/>
+      <use href="#pane" x="219" y="87"/>
+
+      <path d="M155 158V87h50v71m-42-1V95h34v62m-34-32h34m-16-30v30m9 10v4M78 138h66m72 0h67"/>
+
+      <use href="#tree" x="39" y="143"/>
+      <use href="#tree" x="320" y="143"/>
+
+      <use href="#seat" x="91" y="134"/>
+      <use href="#seat" x="231" y="134"/>
+
+      <path
+        stroke="#f1d69c"
+        d="M42 21v12m-6-6h12m274 2v8m-4-4h8M23 45v6m-3-3h6"
+      />
+
+    </svg>
+
+  </aside>
+
 </div>
-<p id="hint"></p>
-<label for="assistant">AI assistant name</label>
-<div class="namebox"><input id="assistant" value="Olivia" placeholder="Select or type a name" required maxlength="32">
-<div class="pick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><select id="names" aria-label="Choose a suggested name"><option value="">Choose a name</option><option>Olivia</option><option>Emma</option><option>Alex</option><option>James</option><option>Sophia</option><option>Noah</option></select></div></div>
-<button id="go" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 15 6-6m-5 0 3-3a4.25 4.25 0 0 1 6 6l-3 3m-2 0-3 3a4.25 4.25 0 0 1-6-6l3-3"/></svg><span id="goText">Generate link</span></button>
-<div hidden id="share">
-<label for="link">Client link</label>
-<input readonly id="link">
-<div class="row"><button type="button" id="copy">Copy link</button><a id="open" class="btn light" target="_blank" rel="noopener">Preview</a></div>
-<p class="fine" id="count" role="status"></p>
-</div>
-</form>
-<section id="voice" class="box" hidden>
-<div id="bar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg></div>
-<h1 id="hello"></h1>
-<p class="intro">Ask about a dish, compare prices or try a practice order.</p>
-<button id="start">Start voice demo</button>
-<button id="stop" hidden>End call</button>
-<p id="state" role="status">Microphone access required.</p>
-<details id="callRef" class="fine" hidden><summary>Call ID</summary><code id="refValue" style="overflow-wrap:anywhere;user-select:all"></code></details>
-<p class="fine">Up to 3 minutes. Use fictional details. This demo runs on Vapi and cannot place orders or take payments.</p>
-</section>
-<aside class="box">
-<div><div class="kicker" id="stamp">Client preview</div><h2 id="title">Your restaurant</h2><p id="place">Select a branch to see its name and location here.</p><p id="greeting" hidden></p></div>
-<svg viewBox="0 0 360 180" aria-hidden="true" stroke="#b4d6be">
-<defs>
-<pattern id="stripe" width="32" height="22" patternUnits="userSpaceOnUse" x="84" y="53"><path fill="#b4d6be" stroke="none" d="M0 0h16v22H0z"/></pattern>
-<g id="seat"><path d="M0 0h36M18 0v25m-12 0h24M-8 1l3 12H7m-11 0-1 12m10-12 2 12M44 1l-3 12H29m11 0 1 12m-10-12-2 12"/></g>
-<g id="tree"><path d="M0 0v-74m0 41-12-15M0-20l13-14M0-55l10-12"/><path d="M0-16c-18 1-24-18-17-31-8-15 1-25 5-28-2-13 3-27 12-28s16 15 12 28c12 12 11 23 5 28 10 17-1 33-17 31M-10 0h20L7 15H-7Z"/></g>
-<g id="pane"><rect width="61" height="46"/><path d="M30 0v46M0 14h61m-45 8-8 8m12-6-9 9m41-9-8 8"/></g>
-</defs>
-<path opacity=".45" d="M8 122V73h36v11h27m223 0h21V61h36v68M15 82h10v9H15zM333 71h10v12h-10zM14 159h332M78 166h51m14 0h48m98 0h22M40 173h21m142 0h47"/>
-<circle cx="304" cy="20" r="16" fill="#e9ce93" stroke="none"/>
-<path d="M66 157V47h228v110M59 40h242v8H59zM80 40V19h200v21M96 28h49m70 0h49M165 28v3m7-6v9m8-12v15m8-12v9m7-6v3M70 54h220l10 20H60Z"/>
-<path fill="url(#stripe)" opacity=".9" d="M70 54h220l10 20H60Z"/>
-<path d="M60 74q8 14 16 0 8 14 16 0 8 14 16 0 8 14 16 0 8 14 16 0 8 14 16 0 8 14 16 0 8 14 16 0 8 14 16 0 8 14 16 0 8 14 16 0 8 14 16 0 8 14 16 0 8 14 16 0 8 14 16 0"/>
-<use href="#pane" x="80" y="87"/><use href="#pane" x="219" y="87"/>
-<path d="M155 158V87h50v71m-42-1V95h34v62m-34-32h34m-16-30v30m9 10v4M78 138h66m72 0h67"/>
-<use href="#tree" x="39" y="143"/><use href="#tree" x="320" y="143"/>
-<use href="#seat" x="91" y="134"/><use href="#seat" x="231" y="134"/>
-<path stroke="#f1d69c" d="M42 21v12m-6-6h12m274 2v8m-4-4h8M23 45v6m-3-3h6"/>
-</svg>
-</aside>
-</div>
+
 <p id="notice" role="alert" hidden></p>
-<button class="light" id="retry" hidden>Try again</button>
-<section id="menu" class="panel box" hidden>
-<div class="row spread"><h2>Menu</h2><a id="source" target="_blank" rel="noreferrer" hidden>Official menu</a></div>
-<div class="row filters"><select id="kind" aria-label="Menu type"></select><input id="search" type="search" placeholder="Search dishes and drinks" aria-label="Search dishes and drinks"></div>
-<p id="total"></p><div id="rows"></div>
-<p class="fine">Published prices in CAD. Confirm availability, prices and dietary requirements with the restaurant.</p>
-</section>
-<footer id="foot">Independent voice demos for Canadian restaurants</footer>
+
+<button class="light" id="retry" hidden>
+  Try again
+</button>
+
+<footer>
+  Independent voice demos for Canadian restaurants
+</footer>
+
 </main>
+
 <script type="module">
-const API='https://restbot.app.n8n.cloud/webhook/ca-'
-const ASSISTANT_ID='d9f90e38-da7f-4b31-b6d2-46dc745aa1c2'
-const PUBLIC_KEY='d7b74836-93e5-4d10-a2c1-032224b08010'
-const $=id=>document.getElementById(id)
-const params=new URLSearchParams(location.search)
-const client=params.has('id')
-const validID=id=>/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(id)
-const validName=s=>/^[\p{L}][\p{L}\p{M}’' -]{0,31}$/u.test(s)
-let branches=[],matches=[],branch,selected,highlight=-1,revision=0,active
-const name=()=>$('assistant').value.trim().normalize('NFC')
-const cache=new Map()
-function error(message='',retry=false){
- $('notice').textContent=message
- $('notice').className='bad'
- $('notice').hidden=!message
- $('retry').hidden=!retry
-}
-$('retry').onclick=()=>location.reload()
-async function get(endpoint,query={}){
- const suffix=new URLSearchParams(query).toString()
- const response=await fetch(API+endpoint+'-v1'+(suffix?'?'+suffix:''),{signal:AbortSignal.timeout(55000),cache:'no-store'})
- if(!response.ok)throw Error('n8n returned HTTP '+response.status)
- const raw=await response.json()
- const out=Array.isArray(raw)?raw[0]:raw
- if(!out?.ok)throw Error(out?.error||'No data received from n8n.')
- return out
-}
-async function lookup(id,assistant){
- if(!validID(id)||!validName(assistant))throw Error('Invalid branch or assistant name.')
- const key=JSON.stringify([id,assistant])
- const prior=cache.get(key)
- if(prior&&Date.now()-prior.time<60000)return prior.data
- const d=await get('menu',{id,assistant})
- if(d.restaurant?.id!==id||d.assistant_name!==assistant||!Array.isArray(d.items)||!d.items.length||d.currency!=='CAD')throw Error('No matching menu. Check the Menus sheet.')
- if(!d.items.every(x=>typeof x.item==='string'&&Number.isFinite(x.price_cad)&&x.price_cad>0))throw Error('Unexpected menu prices.')
- cache.set(key,{time:Date.now(),data:d})
- return d
-}
-function preview(r){
- $('title').textContent=r?.name||'Your restaurant'
- $('place').textContent=r?.location||'Select a branch to see its name and location here.'
-}
-function invalidate(){
- revision++;error()
- $('goText').textContent='Generate link'
- $('go').disabled=!branch||!name()
- $('link').value='';$('share').hidden=true
- $('open').removeAttribute('href');$('copy').textContent='Copy link'
- $('clear').hidden=!$('find').value
- $('greeting').hidden=!branch||!validName(name())
- if(branch)$('greeting').textContent='“Hi, I’m '+name()+', your AI demo host for '+branch.name+'. What would you like to try?”'
- $('hint').textContent=branch?branch.location:branches.length+' branches available'
-}
-function closeList(){
- $('options').hidden=true;$('find').setAttribute('aria-expanded','false')
- $('find').removeAttribute('aria-activedescendant');highlight=-1
-}
-function choose(i){
- branch=matches[i]
- if(!branch)return
- $('find').value=branch.name;closeList();preview(branch);invalidate()
-}
-function showList(){
- const q=branch?'':$('find').value.toLowerCase().trim()
- matches=branches.filter(r=>q.split(/\s+/).every(w=>(r.name+' '+r.location).toLowerCase().includes(w)))
- const box=$('options')
- box.replaceChildren();highlight=-1;$('find').removeAttribute('aria-activedescendant')
- for(const [n,r] of matches.entries()){
-  const row=document.createElement('div'),s=document.createElement('span')
-  row.id='branch-'+n;row.className='choice';row.setAttribute('role','option')
-  row.textContent=r.name;s.textContent=r.location;row.append(s)
-  row.onmousedown=e=>e.preventDefault()
-  row.onclick=()=>choose(n);box.append(row)
- }
- if(!matches.length){const no=document.createElement('div');no.className='choice';no.textContent='No matching branches';box.append(no)}
- box.hidden=false;$('find').setAttribute('aria-expanded','true');box.scrollTop=0
-}
-$('find').onfocus=()=>{if(branch)$('find').select();showList()}
-$('find').onclick=()=>{if($('options').hidden)showList()}
-$('find').oninput=()=>{branch=null;preview(null);invalidate();showList()}
-$('find').onblur=()=>setTimeout(()=>{if(document.activeElement!==$('find'))closeList()},180)
-$('clear').onclick=()=>{$('find').value='';$('find').oninput();$('find').focus()}
-$('find').onkeydown=e=>{
- if(e.key==='Escape'){closeList();return}
- if(e.key==='Enter'&&!$('options').hidden){
-  e.preventDefault()
-  if(matches.length){choose(Math.max(highlight,0));$('assistant').focus()}
-  return
- }
- if(!['ArrowDown','ArrowUp'].includes(e.key))return
- e.preventDefault()
- if($('options').hidden)showList()
- if(!matches.length)return
- if(highlight>=0)$('branch-'+highlight).setAttribute('aria-selected','false')
- highlight=e.key==='ArrowDown'?(highlight+1)%matches.length:highlight<=0?matches.length-1:highlight-1
- const el=$('branch-'+highlight)
- el.setAttribute('aria-selected','true');el.scrollIntoView({block:'nearest'})
- $('find').setAttribute('aria-activedescendant',el.id)
-}
-$('names').onchange=()=>{
- if(!$('names').value)return
- $('assistant').value=$('names').value;$('names').value='';invalidate()
-}
-$('assistant').oninput=invalidate
-$('assistant').onfocus=()=>$('assistant').select()
-$('form').onsubmit=async e=>{
- e.preventDefault()
- if(!branch||$('go').disabled)return
- const assistant=name()
- if(!validName(assistant)){error('Use a name of up to 32 letters, with spaces, apostrophes or hyphens.');return}
- const ver=++revision
- $('share').hidden=true;error();$('go').disabled=true;$('goText').textContent='Checking menu…'
- try{
-  const data=await lookup(branch.id,assistant)
-  if(revision!==ver)return
-  // Both the generator and the client view live in this file.
-  const url=new URL('./',location.href)
-  url.searchParams.set('id',data.restaurant.id)
-  url.searchParams.set('assistant',data.assistant_name)
-  $('link').value=url.href;$('open').href=url.href
-  $('share').hidden=false;$('copy').textContent='Copy link'
-  $('count').textContent=data.items.length+' menu listings loaded. Anyone with this link can try the demo.'
-  $('share').scrollIntoView({block:'nearest'})
- }catch(err){if(ver===revision)error('Menu lookup failed. '+err.message+' Check Read Menus in n8n.')}
- finally{if(ver===revision){$('go').disabled=false;$('goText').textContent='Generate link'}}
-}
-$('link').onclick=()=>$('link').select()
-$('copy').onclick=async()=>{
- const link=$('link').value
- try{await navigator.clipboard.writeText(link);if(link===$('link').value)$('copy').textContent='Copied!'}
- catch{$('link').select();$('count').textContent='Link selected. Copy it with Ctrl+C or your phone’s Copy action.'}
-}
-function draw(){
- const q=$('search').value.trim().toLowerCase()
- const rows=selected.items.filter(x=>(!$('kind').value||x.menu===$('kind').value)&&(x.item+' '+x.section).toLowerCase().includes(q))
- $('total').textContent=rows.length+' of '+selected.count+' listings · CAD'
- $('rows').replaceChildren(...rows.map(x=>{
-  const d=document.createElement('div'),n=document.createElement('span'),s=document.createElement('em'),p=document.createElement('b')
-  d.className='dish';n.textContent=x.item;s.textContent=[x.menu,x.section].filter(Boolean).join(' · ');n.append(s)
-  p.textContent='$'+x.price_cad.toFixed(2);d.append(n,p);return d
- }))
+
+// ==========================================
+// EXISTING N8N AND VAPI CONFIGURATION
+// ==========================================
+
+const API = "https://restbot.app.n8n.cloud/webhook/ca-"
+
+const ASSISTANT_ID = "d9f90e38-da7f-4b31-b6d2-46dc745aa1c2"
+
+const PUBLIC_KEY = "d7b74836-93e5-4d10-a2c1-032224b08010"
+
+const $ = id => document.getElementById(id)
+
+const params = new URLSearchParams(location.search)
+
+const client = params.has("id")
+
+const validID = id =>
+  /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(id)
+
+const validName = s =>
+  /^[\p{L}][\p{L}\p{M}’' -]{0,31}$/u.test(s)
+
+let branches = []
+let matches = []
+let branch
+let selected
+let highlight = -1
+let revision = 0
+let active
+
+const name = () =>
+  $("assistant").value.trim().normalize("NFC")
+
+const cache = new Map()
+
+// ==========================================
+// ERROR HANDLING
+// ==========================================
+
+function error(message = "", retry = false) {
+
+  $("notice").textContent = message
+  $("notice").className = "bad"
+  $("notice").hidden = !message
+  $("retry").hidden = !retry
+
 }
 
-$('search').oninput=$('kind').onchange=draw
-// Keep the model, voice, prompt and tools on the saved Vapi assistant.
-// Only the selected branch and the demo host are supplied at call time.
-function callVariables(d){
- const groups=new Map()
- const text=v=>String(v??'').replace(/[{}<>]/g,'').replace(/\s+/g,' ').trim()
- for(const x of d.items){
-  const group=[x.menu,x.section].map(text).filter(Boolean).join(' / ')||'Menu'
-  if(!groups.has(group))groups.set(group,[])
-  groups.get(group).push([text(x.item),x.price_cad.toFixed(2)])
- }
- const menu_text=JSON.stringify([...groups])
- return {
-  assistant_name:text(d.assistant_name),
-  restaurant_name:text(d.restaurant.name),
-  location:text(d.restaurant.location),
-  menu_text
- }
-}
-function state(t,live=false){$('bar').classList.toggle('active',live);$('state').textContent=t;$('state').className=live?'live':''}
-function finish(s,t,stop=true){
- if(active!==s)return
- active=null;clearTimeout(s.timer);$('start').disabled=false;$('start').hidden=false;$('stop').hidden=true;state(t)
- if(stop&&s.bot)Promise.resolve().then(()=>s.bot.stop()).catch(()=>{})
-}
-$('start').onclick=async()=>{
- if(active||!client||!selected)return
- const s=active={};$('callRef').hidden=true;$('refValue').textContent='';$('start').hidden=true;$('stop').hidden=false;$('stop').textContent='Cancel'
- let stage='Microphone'
- s.timer=setTimeout(()=>finish(s,stage+' timed out. Try again.'),45000)
- try{
-  state('Allow microphone access…')
-  const stream=await navigator.mediaDevices.getUserMedia({audio:true})
-  stream.getTracks().forEach(t=>t.stop());if(active!==s)return
-  stage='Vapi SDK';state('Loading voice service…')
-  const {default:Vapi}=await import('https://esm.sh/@vapi-ai/web@3.1.1')
-  if(active!==s)return
-  stage='Vapi connection';state('Connecting to '+selected.assistant_name+'…')
-  const bot=s.bot=new Vapi(PUBLIC_KEY)
-  bot.on('error',e=>{console.warn('Voice demo error',e?.type || 'unknown');finish(s,e?.type==='daily-error'?'Audio connection failed. Check your network and retry.':'Voice connection failed. Please try again or contact the demo host.')})
-  bot.on('call-start',()=>{
-   if(active!==s){Promise.resolve().then(()=>bot.stop()).catch(()=>{});return}
-   clearTimeout(s.timer);s.live=true;
-   s.timer=setTimeout(()=>finish(s,'Demo finished. The three-minute limit was reached.'),180000)
-   state('● Bot connected · Speak now',true);$('stop').textContent='End call'
-  })
-  bot.on('call-end',()=>finish(s,s.live?'Call ended.':'Disconnected before the call started.',false))
-  const c=await bot.start(ASSISTANT_ID,{variableValues:callVariables(selected)})
-  if(active===s && c?.id && validID(c.id)){
-   $('refValue').textContent=c.id
-   $('callRef').hidden=false
+$("retry").onclick = () => location.reload()
+
+// ==========================================
+// FETCH DATA FROM N8N
+// ==========================================
+
+async function get(endpoint, query = {}) {
+
+  const suffix = new URLSearchParams(query).toString()
+
+  const response = await fetch(
+    API + endpoint + "-v1" + (suffix ? "?" + suffix : ""),
+    {
+      signal: AbortSignal.timeout(55000),
+      cache: "no-store"
+    }
+  )
+
+  if (!response.ok) {
+    throw Error("n8n returned HTTP " + response.status)
   }
-  if(c===null&&active===s&&!s.live)finish(s,'Voice unavailable. Please try again shortly.')
- }catch(e){finish(s,e.name==='NotAllowedError'?'Allow the microphone and retry.':stage+' failed. Please retry.')}
-}
-$('stop').onclick=()=>{if(active)finish(active,active.live?'Call ended.':'Cancelled.')}
-window.addEventListener('pagehide',()=>{if(active)finish(active,'Call ended.')})
 
-async function init(){
- if(location.protocol==='file:')throw Error('Upload index.html to your Vercel project and open the live site.')
- if(client){
-  $('mode').textContent='Voice demo'
-  $('loading').textContent='Loading your menu…'
-  const id=params.get('id'),assistant=params.get('assistant')||'Olivia'
-  selected=await lookup(id,assistant)
-  document.body.className='client'
-  document.title=selected.restaurant.name+' | Voice demo'
-  $('stamp').textContent='Restaurant preview'
-  preview(selected.restaurant)
-  $('hello').textContent='Talk to '+selected.assistant_name
-  $('kind').replaceChildren(new Option('All menus',''),...[...new Set(selected.items.map(x=>x.menu).filter(Boolean))].map(s=>new Option(s,s)))
-  draw()
-  if(/^https:\/\//i.test(selected.source)){$('source').href=selected.source;$('source').hidden=false}
-  $('menu').hidden=$('voice').hidden=false
- }else{
-  const d=await get('restaurants')
-  branches=d.restaurants.filter(x=>validID(x.id)&&x.name&&x.location)
-  if(!branches.length)throw Error('No restaurant branches were returned.')
-  invalidate();$('form').hidden=false
- }
- $('layout').hidden=false;$('loading').hidden=true
+  const raw = await response.json()
+
+  const out = Array.isArray(raw) ? raw[0] : raw
+
+  if (!out?.ok) {
+    throw Error(out?.error || "No data received from n8n.")
+  }
+
+  return out
+
 }
-init().catch(e=>{
- $('loading').hidden=true
- error(client?'We couldn’t load this menu. Check the shared link or try again.':'Restaurant list unavailable. '+e.message,true)
+
+// ==========================================
+// LOAD MENU IN BACKGROUND
+// ==========================================
+
+async function lookup(id, assistant) {
+
+  if (!validID(id) || !validName(assistant)) {
+    throw Error("Invalid branch or assistant name.")
+  }
+
+  const key = JSON.stringify([id, assistant])
+
+  const prior = cache.get(key)
+
+  if (prior && Date.now() - prior.time < 60000) {
+    return prior.data
+  }
+
+  const d = await get("menu", {
+    id,
+    assistant
+  })
+
+  if (
+    d.restaurant?.id !== id ||
+    d.assistant_name !== assistant ||
+    !Array.isArray(d.items) ||
+    !d.items.length ||
+    d.currency !== "CAD"
+  ) {
+    throw Error("No matching menu. Check the Menus sheet.")
+  }
+
+  if (
+    !d.items.every(x =>
+      typeof x.item === "string" &&
+      Number.isFinite(x.price_cad) &&
+      x.price_cad > 0
+    )
+  ) {
+    throw Error("Unexpected menu prices.")
+  }
+
+  cache.set(key, {
+    time: Date.now(),
+    data: d
+  })
+
+  return d
+
+}
+
+// ==========================================
+// RESTAURANT PREVIEW
+// ==========================================
+
+function preview(r) {
+
+  $("title").textContent =
+    r?.name || "Your restaurant"
+
+  $("place").textContent =
+    r?.location ||
+    "Select a branch to see its name and location here."
+
+}
+
+function invalidate() {
+
+  revision++
+
+  error()
+
+  $("goText").textContent = "Generate link"
+
+  $("go").disabled = !branch || !name()
+
+  $("link").value = ""
+
+  $("share").hidden = true
+
+  $("open").removeAttribute("href")
+
+  $("copy").textContent = "Copy link"
+
+  $("clear").hidden = !$("find").value
+
+  $("greeting").hidden =
+    !branch || !validName(name())
+
+  if (branch) {
+
+    $("greeting").textContent =
+      "“Hi, I’m " +
+      name() +
+      ", your AI demo host for " +
+      branch.name +
+      ". What would you like to try?”"
+
+  }
+
+  $("hint").textContent = branch
+    ? branch.location
+    : branches.length + " branches available"
+
+}
+
+// ==========================================
+// RESTAURANT SEARCH AND DROPDOWN
+// ==========================================
+
+function closeList() {
+
+  $("options").hidden = true
+
+  $("find").setAttribute("aria-expanded", "false")
+
+  $("find").removeAttribute("aria-activedescendant")
+
+  highlight = -1
+
+}
+
+function choose(i) {
+
+  branch = matches[i]
+
+  if (!branch) return
+
+  $("find").value = branch.name
+
+  closeList()
+
+  preview(branch)
+
+  invalidate()
+
+}
+
+function showList() {
+
+  const q = branch
+    ? ""
+    : $("find").value.toLowerCase().trim()
+
+  matches = branches.filter(r =>
+    q.split(/\s+/).every(w =>
+      (r.name + " " + r.location)
+        .toLowerCase()
+        .includes(w)
+    )
+  )
+
+  const box = $("options")
+
+  box.replaceChildren()
+
+  highlight = -1
+
+  $("find").removeAttribute("aria-activedescendant")
+
+  for (const [n, r] of matches.entries()) {
+
+    const row = document.createElement("div")
+
+    const s = document.createElement("span")
+
+    row.id = "branch-" + n
+
+    row.className = "choice"
+
+    row.setAttribute("role", "option")
+
+    row.textContent = r.name
+
+    s.textContent = r.location
+
+    row.append(s)
+
+    row.onmousedown = e => e.preventDefault()
+
+    row.onclick = () => choose(n)
+
+    box.append(row)
+
+  }
+
+  if (!matches.length) {
+
+    const no = document.createElement("div")
+
+    no.className = "choice"
+
+    no.textContent = "No matching branches"
+
+    box.append(no)
+
+  }
+
+  box.hidden = false
+
+  $("find").setAttribute("aria-expanded", "true")
+
+  box.scrollTop = 0
+
+}
+
+$("find").onfocus = () => {
+
+  if (branch) $("find").select()
+
+  showList()
+
+}
+
+$("find").onclick = () => {
+
+  if ($("options").hidden) showList()
+
+}
+
+$("find").oninput = () => {
+
+  branch = null
+
+  preview(null)
+
+  invalidate()
+
+  showList()
+
+}
+
+$("find").onblur = () => {
+
+  setTimeout(() => {
+
+    if (document.activeElement !== $("find")) {
+      closeList()
+    }
+
+  }, 180)
+
+}
+
+$("clear").onclick = () => {
+
+  $("find").value = ""
+
+  $("find").oninput()
+
+  $("find").focus()
+
+}
+
+$("find").onkeydown = e => {
+
+  if (e.key === "Escape") {
+
+    closeList()
+
+    return
+
+  }
+
+  if (e.key === "Enter" && !$("options").hidden) {
+
+    e.preventDefault()
+
+    if (matches.length) {
+
+      choose(Math.max(highlight, 0))
+
+      $("assistant").focus()
+
+    }
+
+    return
+
+  }
+
+  if (!["ArrowDown", "ArrowUp"].includes(e.key)) {
+    return
+  }
+
+  e.preventDefault()
+
+  if ($("options").hidden) showList()
+
+  if (!matches.length) return
+
+  if (highlight >= 0) {
+
+    $("branch-" + highlight)
+      .setAttribute("aria-selected", "false")
+
+  }
+
+  highlight = e.key === "ArrowDown"
+    ? (highlight + 1) % matches.length
+    : highlight <= 0
+      ? matches.length - 1
+      : highlight - 1
+
+  const el = $("branch-" + highlight)
+
+  el.setAttribute("aria-selected", "true")
+
+  el.scrollIntoView({
+    block: "nearest"
+  })
+
+  $("find").setAttribute(
+    "aria-activedescendant",
+    el.id
+  )
+
+}
+
+// ==========================================
+// ASSISTANT NAME SELECTION
+// ==========================================
+
+$("names").onchange = () => {
+
+  if (!$("names").value) return
+
+  $("assistant").value = $("names").value
+
+  $("names").value = ""
+
+  invalidate()
+
+}
+
+$("assistant").oninput = invalidate
+
+$("assistant").onfocus = () => {
+  $("assistant").select()
+}
+
+// ==========================================
+// GENERATE PERSONALIZED CLIENT LINK
+// ==========================================
+
+$("form").onsubmit = async e => {
+
+  e.preventDefault()
+
+  if (!branch || $("go").disabled) return
+
+  const assistant = name()
+
+  if (!validName(assistant)) {
+
+    error(
+      "Use a name of up to 32 letters, with spaces, apostrophes or hyphens."
+    )
+
+    return
+
+  }
+
+  const ver = ++revision
+
+  $("share").hidden = true
+
+  error()
+
+  $("go").disabled = true
+
+  $("goText").textContent = "Checking menu…"
+
+  try {
+
+    const data = await lookup(
+      branch.id,
+      assistant
+    )
+
+    if (revision !== ver) return
+
+    const url = new URL("./", location.href)
+
+    url.searchParams.set(
+      "id",
+      data.restaurant.id
+    )
+
+    url.searchParams.set(
+      "assistant",
+      data.assistant_name
+    )
+
+    $("link").value = url.href
+
+    $("open").href = url.href
+
+    $("share").hidden = false
+
+    $("copy").textContent = "Copy link"
+
+    $("count").textContent =
+      data.items.length +
+      " menu listings loaded. Anyone with this link can try the demo."
+
+    $("share").scrollIntoView({
+      block: "nearest"
+    })
+
+  } catch (err) {
+
+    if (ver === revision) {
+
+      error(
+        "Menu lookup failed. " +
+        err.message +
+        " Check Read Menus in n8n."
+      )
+
+    }
+
+  } finally {
+
+    if (ver === revision) {
+
+      $("go").disabled = false
+
+      $("goText").textContent = "Generate link"
+
+    }
+
+  }
+
+}
+
+// ==========================================
+// COPY CLIENT LINK
+// ==========================================
+
+$("link").onclick = () => {
+  $("link").select()
+}
+
+$("copy").onclick = async () => {
+
+  const link = $("link").value
+
+  try {
+
+    await navigator.clipboard.writeText(link)
+
+    if (link === $("link").value) {
+
+      $("copy").textContent = "Copied!"
+
+    }
+
+  } catch {
+
+    $("link").select()
+
+    $("count").textContent =
+      "Link selected. Copy it with Ctrl+C or your phone’s Copy action."
+
+  }
+
+}
+
+// ==========================================
+// PREPARE MENU FOR EXISTING VAPI ASSISTANT
+// MENU IS NOT DISPLAYED ON CLIENT PAGE
+// ==========================================
+
+function callVariables(d) {
+
+  const groups = new Map()
+
+  const text = v =>
+    String(v ?? "")
+      .replace(/[{}<>]/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+
+  for (const x of d.items) {
+
+    const group = [x.menu, x.section]
+      .map(text)
+      .filter(Boolean)
+      .join(" / ") || "Menu"
+
+    if (!groups.has(group)) {
+
+      groups.set(group, [])
+
+    }
+
+    groups.get(group).push([
+      text(x.item),
+      x.price_cad.toFixed(2)
+    ])
+
+  }
+
+  const menu_text = JSON.stringify([...groups])
+
+  return {
+
+    assistant_name: text(d.assistant_name),
+
+    restaurant_name: text(d.restaurant.name),
+
+    location: text(d.restaurant.location),
+
+    menu_text
+
+  }
+
+}
+
+// ==========================================
+// CALL STATUS
+// ==========================================
+
+function state(t, live = false) {
+
+  $("bar").classList.toggle("active", live)
+
+  $("state").textContent = t
+
+  $("state").className = live ? "live" : ""
+
+}
+
+function finish(s, t, stop = true) {
+
+  if (active !== s) return
+
+  active = null
+
+  clearTimeout(s.timer)
+
+  $("start").disabled = false
+
+  $("start").hidden = false
+
+  $("stop").hidden = true
+
+  state(t)
+
+  if (stop && s.bot) {
+
+    Promise.resolve()
+      .then(() => s.bot.stop())
+      .catch(() => {})
+
+  }
+
+}
+
+// ==========================================
+// START EXISTING VAPI ASSISTANT
+// ==========================================
+
+$("start").onclick = async () => {
+
+  if (active || !client || !selected) return
+
+  const s = active = {}
+
+  $("callRef").hidden = true
+
+  $("refValue").textContent = ""
+
+  $("start").hidden = true
+
+  $("stop").hidden = false
+
+  $("stop").textContent = "Cancel"
+
+  let stage = "Microphone"
+
+  s.timer = setTimeout(() => {
+
+    finish(
+      s,
+      stage + " timed out. Try again."
+    )
+
+  }, 45000)
+
+  try {
+
+    // Check microphone permission
+
+    state("Allow microphone access…")
+
+    const stream =
+      await navigator.mediaDevices.getUserMedia({
+        audio: true
+      })
+
+    stream.getTracks().forEach(t => t.stop())
+
+    if (active !== s) return
+
+    // Load Vapi SDK
+
+    stage = "Vapi SDK"
+
+    state("Loading voice service…")
+
+    const { default: Vapi } = await import(
+      "https://esm.sh/@vapi-ai/web@3.1.1"
+    )
+
+    if (active !== s) return
+
+    // Connect to existing assistant
+
+    stage = "Vapi connection"
+
+    state(
+      "Connecting to " +
+      selected.assistant_name +
+      "…"
+    )
+
+    const bot = s.bot = new Vapi(PUBLIC_KEY)
+
+    // Handle voice errors
+
+    bot.on("error", e => {
+
+      console.warn(
+        "Voice demo error",
+        e?.type || "unknown"
+      )
+
+      finish(
+        s,
+        e?.type === "daily-error"
+          ? "Audio connection failed. Check your network and retry."
+          : "Voice connection failed. Please try again or contact the demo host."
+      )
+
+    })
+
+    // Call connected
+
+    bot.on("call-start", () => {
+
+      if (active !== s) {
+
+        Promise.resolve()
+          .then(() => bot.stop())
+          .catch(() => {})
+
+        return
+
+      }
+
+      clearTimeout(s.timer)
+
+      s.live = true
+
+      // Maximum call duration of 3 minutes
+
+      s.timer = setTimeout(() => {
+
+        finish(
+          s,
+          "Demo finished. The three-minute limit was reached."
+        )
+
+      }, 180000)
+
+      state("● Bot connected · Speak now", true)
+
+      $("stop").textContent = "End call"
+
+    })
+
+    // Call disconnected
+
+    bot.on("call-end", () => {
+
+      finish(
+        s,
+        s.live
+          ? "Call ended."
+          : "Disconnected before the call started.",
+        false
+      )
+
+    })
+
+    // Pass restaurant information and menu
+    // to your original saved Vapi assistant
+
+    const c = await bot.start(
+      ASSISTANT_ID,
+      {
+        variableValues: callVariables(selected)
+      }
+    )
+
+    // Display Vapi Call ID
+
+    if (
+      active === s &&
+      c?.id &&
+      validID(c.id)
+    ) {
+
+      $("refValue").textContent = c.id
+
+      $("callRef").hidden = false
+
+    }
+
+    if (
+      c === null &&
+      active === s &&
+      !s.live
+    ) {
+
+      finish(
+        s,
+        "Voice unavailable. Please try again shortly."
+      )
+
+    }
+
+  } catch (e) {
+
+    finish(
+      s,
+      e.name === "NotAllowedError"
+        ? "Allow the microphone and retry."
+        : stage + " failed. Please retry."
+    )
+
+  }
+
+}
+
+// ==========================================
+// MANUAL END CALL
+// ==========================================
+
+$("stop").onclick = () => {
+
+  if (active) {
+
+    finish(
+      active,
+      active.live ? "Call ended." : "Cancelled."
+    )
+
+  }
+
+}
+
+window.addEventListener("pagehide", () => {
+
+  if (active) {
+
+    finish(active, "Call ended.")
+
+  }
+
+})
+
+// ==========================================
+// INITIALIZE WEBSITE
+// ==========================================
+
+async function init() {
+
+  if (location.protocol === "file:") {
+
+    throw Error(
+      "Upload index.html to your Vercel project and open the live site."
+    )
+
+  }
+
+  // CLIENT VIEW
+
+  if (client) {
+
+    $("mode").textContent = "Voice demo"
+
+    $("loading").textContent =
+      "Preparing your voice call…"
+
+    const id = params.get("id")
+
+    const assistant =
+      params.get("assistant") || "Olivia"
+
+    // Fetch menu silently in the background
+
+    selected = await lookup(id, assistant)
+
+    document.body.className = "client"
+
+    document.title =
+      selected.restaurant.name + " | Voice demo"
+
+    $("stamp").textContent = "Restaurant preview"
+
+    preview(selected.restaurant)
+
+    $("hello").textContent =
+      "Talk to " + selected.assistant_name
+
+    // Show voice interface only
+
+    $("voice").hidden = false
+
+  } else {
+
+    // LINK GENERATOR VIEW
+
+    const d = await get("restaurants")
+
+    branches = d.restaurants.filter(x =>
+      validID(x.id) &&
+      x.name &&
+      x.location
+    )
+
+    if (!branches.length) {
+
+      throw Error(
+        "No restaurant branches were returned."
+      )
+
+    }
+
+    invalidate()
+
+    $("form").hidden = false
+
+  }
+
+  $("layout").hidden = false
+
+  $("loading").hidden = true
+
+}
+
+init().catch(e => {
+
+  $("loading").hidden = true
+
+  error(
+    client
+      ? "We couldn’t start this demo. Check the shared link or try again."
+      : "Restaurant list unavailable. " + e.message,
+    true
+  )
+
 })
 
 </script>
+
 </body>
 </html>
